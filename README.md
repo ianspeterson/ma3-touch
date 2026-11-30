@@ -24,19 +24,48 @@ The trackpad and mouse keep working as normal.
 
 ## Requirements
 
-- A Mac with a touchscreen, running macOS 27 or later
+- A Mac with a touchscreen and Apple silicon, running macOS 27 or later
 - grandMA3 onPC (tested with 2.5.1.1)
 
 ## Install
 
-1. Move **MA3 Touch** to your **Applications** folder and open it from there.
-2. If macOS says it can't verify the app, open **System Settings → Privacy & Security** and click **Open Anyway**. (Builds signed with an Apple Developer ID skip this step.)
-3. When asked, open **System Settings → Privacy & Security → Device Control and Data Access** and switch on **MA3 Touch**. On some macOS versions this list is called **Accessibility**.
-4. A hand icon appears in the menu bar. Open grandMA3 onPC and touch the screen.
+There are two ways to get the app: download it, or build it yourself.
+
+### Option A: Download
+
+1. Go to the [Releases page](https://github.com/ianspeterson/ma3-touch/releases/latest) and download `MA3Touch-<version>-unsigned.zip`.
+2. Double-click the zip to unpack it, and move **MA3 Touch** to your **Applications** folder.
+3. Open it from Applications. macOS will say it can't verify the app, because it isn't signed with an Apple Developer ID. Click **Done**, then open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to MA3 Touch. Confirm, and it opens. You only do this once per version.
+4. Continue with [Grant permission](#grant-permission).
+
+### Option B: Build it yourself
+
+You need the **macOS 27 SDK**. Installing the Command Line Tools is enough; you don't need all of Xcode.
+
+1. Open **Terminal**.
+2. If you haven't installed the Command Line Tools, run this and follow the prompts:
+   ```bash
+   xcode-select --install
+   ```
+3. Download the code and build it:
+   ```bash
+   git clone https://github.com/ianspeterson/ma3-touch.git
+   cd ma3-touch
+   ./build.sh
+   ```
+4. When it finishes, `MA3Touch.app` is in the `ma3-touch` folder. Move it to your **Applications** folder and open it from there. An app you built yourself opens without the "can't verify" warning.
+5. Continue with [Grant permission](#grant-permission).
+
+If the build says it needs the macOS 27 SDK, update the Command Line Tools in **System Settings → General → Software Update**, or install the latest Xcode.
+
+### Grant permission
+
+1. When MA3 Touch asks, open **System Settings → Privacy & Security → Device Control and Data Access** and switch on **MA3 Touch**. On some macOS versions this list is called **Accessibility**.
+2. A hand icon appears in the menu bar. Open grandMA3 onPC and touch the screen.
 
 MA3 Touch needs that permission to send clicks and scrolls to grandMA3. It only acts while grandMA3 is the app in front. It does not record your screen or your keystrokes.
 
-**After updating** a build that isn't signed with a Developer ID, macOS forgets the permission: remove MA3 Touch from the Device Control list with **−**, then add it again with **+**.
+**After updating** to a new version, macOS forgets the permission: remove MA3 Touch from the Device Control list with **−**, then add it again with **+**.
 
 ## Menu
 
@@ -76,15 +105,9 @@ Other limits:
 - To tell trackpad use from screen touches, MA3 Touch reads an undocumented part of macOS. A macOS update could break that.
 - The proper fix is native touch support in grandMA3 onPC. If you want that, ask MA Lighting for it.
 
-## Build from source
+## Build options
 
-You need the macOS 27 SDK (Xcode or the Command Line Tools).
-
-```bash
-./build.sh
-```
-
-That makes an ad-hoc signed `MA3Touch.app` and a zip in `dist/`. For a release signed with your Apple Developer ID, and optionally notarized:
+[Install → Option B](#option-b-build-it-yourself) covers a normal build. `./build.sh` makes an ad-hoc signed `MA3Touch.app` and a zip in `dist/`. For a release signed with your Apple Developer ID, and optionally notarized:
 
 ```bash
 DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=your-profile ./build.sh
