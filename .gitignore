@@ -1,0 +1,5 @@
+build/
+dist/
+dev-archive/
+MA3Touch.app/
+.DS_Store
